@@ -1,0 +1,21 @@
+      - name: Collect i2b2 Test Reports
+        if: always()
+        run: |
+          mkdir -p ci-logs
+
+          CONTAINER_ID=$(docker ps -aq --filter "name=i2b2-core-server" | head -n 1)
+
+          if [ -n "$CONTAINER_ID" ]; then
+            docker cp "$CONTAINER_ID":/opt/jboss/wildfly/i2b2-core-server/edu.harvard.i2b2.crc/test-reports ./ci-logs/
+          else
+            echo "i2b2-core-server container not found"
+          fi
+
+      - name: Upload i2b2 Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: i2b2-test-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-logs/test-reports/
+          retention-days: 1
+          if-no-files-found: warn
