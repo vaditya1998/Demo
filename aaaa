@@ -1,0 +1,15 @@
+
+Hi Team,
+
+I have implemented a new feature in the CI pipeline to collect and retain i2b2 test reports for all five modules across all three database configurations (MSSQL, PostgreSQL, and Oracle).
+
+The test reports are automatically uploaded as GitHub Actions artifacts and retained for 24 hours. This allows us to review test logs even when a test execution fails.
+
+I'm attaching a screenshot showing the generated artifacts for all three databases.
+
+Could you please review the changes and raise an MR with a squash commit?
+
+Please let me know if any changes or improvements are required.
+
+Thanks,  
+Aditya
